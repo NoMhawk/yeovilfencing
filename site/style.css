@@ -65,12 +65,13 @@ p {
 	color: white;
 	background-color: crimson;
 }
-.brand h1 {
+.brand .brand-name {
 	font-size: 3rem;
+	font-weight: 700;
 	text-transform: uppercase;
 	color: white;
 }
-.brand h1 span {
+.brand .brand-name span {
 	color: crimson;
 }
 
@@ -229,8 +230,9 @@ p {
 	padding: 0 50px;
 	justify-content: flex-start;
 }
-#hero h1 {
+#hero .reveal {
 	display: block;
+	font-weight: 700;
 	width: fit-content;
 	font-size: 4rem;
 	position: relative;
@@ -238,17 +240,17 @@ p {
 	animation: text_reveal 0.5s ease forwards;
 	animation-delay: 1s;
 }
-#hero h1:nth-child(1) {
+#hero .reveal:nth-child(1) {
 	animation-delay: 1s;
 }
-#hero h1:nth-child(2) {
+#hero .reveal:nth-child(2) {
 	animation-delay: 2s;
 }
-#hero h1:nth-child(3) {
+#hero .reveal:nth-child(3) {
 	animation: text_reveal_name 0.5s ease forwards;
 	animation-delay: 3s;
 }
-#hero h1 span {
+#hero .reveal span {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -258,14 +260,18 @@ p {
 	animation: text_reveal_box 1s ease;
 	animation-delay: 0.5s;
 }
-#hero h1:nth-child(1) span {
+#hero .reveal:nth-child(1) span {
 	animation-delay: 0.5s;
 }
-#hero h1:nth-child(2) span {
+#hero .reveal:nth-child(2) span {
 	animation-delay: 1.5s;
 }
-#hero h1:nth-child(3) span {
+#hero .reveal:nth-child(3) span {
 	animation-delay: 2.5s;
+}
+
+#hero .hero-tagline {
+	font-size: 1.5em; /* was an h2: keep its size */
 }
 
 /* End Hero Section */
@@ -337,7 +343,7 @@ p {
 	margin: 0 auto;
 	padding: 100px 0;
 }
-#projects .projects-header h1 {
+#projects .projects-header .section-title {
 	margin-bottom: 50px;
 }
 #projects .all-projects {
@@ -367,11 +373,11 @@ p {
 	background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
 	color: white;
 }
-#projects .project-info h1 {
+#projects .project-info h3 {
 	font-size: 4rem;
 	font-weight: 500;
 }
-#projects .project-info h2 {
+#projects .project-info h4 {
 	font-size: 1.8rem;
 	font-weight: 500;
 	margin-top: 10px;
@@ -418,7 +424,7 @@ p {
 #about .col-right {
 	width: 100%;
 }
-#about .col-right h2 {
+#about .col-right h2:not(.section-title) {
 	font-size: 1.8rem;
 	font-weight: 500;
 	letter-spacing: 0.2rem;
@@ -576,12 +582,12 @@ p {
 		font-size: 2.5rem;
 		padding: 20px 60px;
 	}
-	h1.section-title {
+	.section-title {
 		font-size: 6rem;
 	}
 
 	/* Hero */
-	#hero h1 {
+	#hero .reveal {
 		font-size: 7rem;
 	}
 	/* End Hero */
@@ -634,7 +640,7 @@ p {
 		text-align: left;
 		padding: 30px;
 	}
-	#about .col-right h1 {
+	#about .col-right .section-title {
 		text-align: left;
 	}
 	/* End About */

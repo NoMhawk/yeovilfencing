@@ -415,7 +415,8 @@ p {
 	text-align: center;
 	max-width: 1200px;
 	margin: 0 auto;
-	padding: 100px 20px;
+	padding: 80px 20px;
+	min-height: 0; /* short section: don't fill the whole screen */
 }
 #about .col-left {
 	width: 250px;
@@ -637,11 +638,9 @@ p {
 		border: 10px solid crimson;
 	}
 	#about .col-right {
-		text-align: left;
+		max-width: 800px;
+		text-align: center;
 		padding: 30px;
-	}
-	#about .col-right .section-title {
-		text-align: left;
 	}
 	/* End About */
 

@@ -651,6 +651,7 @@ p {
 		align-items: center;
 		justify-content: center;
 		min-width: 20vh;
+		min-height: 0;
 	}
 	#contact .contact-items {
 		width: 100%;

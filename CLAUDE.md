@@ -8,7 +8,7 @@ The site is plain static HTML and CSS, made before this repo was reorganised. Th
 - `site/`: everything the browser gets. `index.html`, `style.css`, `img/`, `privacy/`, `thank-you/`, plus:
   - `_headers`: Cloudflare security headers
   - `404.html`: the not-found page (noindex). Without it, Cloudflare Pages would serve the home page for every unknown URL.
-  - `sitemap.xml` and `robots.txt`: written by `python -I "D:\storage\Claude\Move Domains\tools\make_sitemap.py" site https://yeovilfencing.com`. Re-run it after adding a page.
+  - `sitemap.xml` and `robots.txt`: written by `python -I "D:\Claude\Website-Manager\move-domains\tools\make_sitemap.py" site https://yeovilfencing.com`. Re-run it after adding a page.
 - `.claude/launch.json`: "site" preview. Or run `python -m http.server 8081 --directory site`.
 
 ## Working style
@@ -23,7 +23,7 @@ The site is plain static HTML and CSS, made before this repo was reorganised. Th
 - Custom domains on the Pages project: `yeovilfencing.com` and `www.yeovilfencing.com`. Cloudflare made the proxied DNS records for them (CNAMEs to `yeovilfencing.pages.dev`).
 - Redirect rule "www to bare domain": `https://www.yeovilfencing.com/*` → `https://yeovilfencing.com/${1}`. It is a 301 and keeps the query string.
 - Always Use HTTPS: on.
-- Moved from GitHub Pages on 26 Nov 2026, after the domain's DNS moved from Fasthosts to Cloudflare the same day (records in `D:\storage\Claude\Move Domains\yeovilfencing.com\`). The old GitHub Pages DNS was:
+- Moved from GitHub Pages on 26 Nov 2026, after the domain's DNS moved from Fasthosts to Cloudflare the same day (records in `D:\Claude\Website-Manager\move-domains\yeovilfencing.com\`). The old GitHub Pages DNS was:
   - apex A records 185.199.108.153, .109, .110, .111
   - `www` CNAME `nomhawk.github.io`
   - all DNS only
@@ -58,9 +58,9 @@ All of these are DNS only. Don't change them when working on the website.
 - `site/app.js` (same as yeovilhandyman.com) runs the mobile menu (open, close on link tap or Escape) and darkens the header after scrolling. On pages without the hero (privacy, thank-you) the header is always solid.
 - Search results and link previews (26 Nov 2026, Rich chose a branded card; the old yourwebsite.com placeholders were removed the same day):
   - `site/favicon.svg` is a simple "YF" in white on dark grey, matching Yeovil Handyman's "YH". Rich to update: swap in a real logo when there is one, then remake the icons.
-  - `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `logo-512.png` and `og-image.png` (dark card: YF, "Yeovil Fencing", "Garden and security fencing in Yeovil") are made by `python "D:\storage\Claude\Move Domains\tools\make_icons.py" --svg site/favicon.svg --out site --bg "#1f262e" --accent "#b8bec6" --card-title "Yeovil Fencing" --card-sub "Garden and security fencing in Yeovil"`.
+  - `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `logo-512.png` and `og-image.png` (dark card: YF, "Yeovil Fencing", "Garden and security fencing in Yeovil") are made by `python "D:\Claude\Website-Manager\move-domains\tools\make_icons.py" --svg site/favicon.svg --out site --bg "#1f262e" --accent "#b8bec6" --card-title "Yeovil Fencing" --card-sub "Garden and security fencing in Yeovil"`.
   - The tags in each page's `<!-- search-appearance -->` block (icons, manifest, og:/twitter:, and WebSite + business schema on the home page) are written by `search_tags.py` in the same folder. Rerun it after adding a page or changing a title or description (in Git Bash, prefix `MSYS_NO_PATHCONV=1`).
-  - Check it live: `node "D:\storage\Claude\Check Sites\scripts\search-appearance.mjs" yeovilfencing.com`.
+  - Check it live: `node "D:\Claude\Website-Manager\check-sites\scripts\search-appearance.mjs" yeovilfencing.com`.
 
 - The hero background is `img/gravel.jpg` under a dark overlay (27 Nov 2026). The template's `hero-bg.png` and `img-1.png` (service cards) never existed; the service cards use the plain dark gradient, as on yeovilhandyman.com.
 
